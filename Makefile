@@ -144,6 +144,7 @@ TARGETS += nvidia-open-gpu-kernel-modules-new-feature-pkg
 TARGETS += nvidia-open-gpu-kernel-modules-production-pkg
 TARGETS += px-fuse-pkg
 TARGETS += slingshot-driver-pkg
+TARGETS += slingshot-firmware-pkg
 TARGETS += tenstorrent-pkg
 TARGETS += xdma-driver-pkg
 TARGETS += zfs-pkg
