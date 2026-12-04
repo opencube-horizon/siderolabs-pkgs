@@ -95,6 +95,7 @@ spec:
     - px-fuse-pkg
     - slingshot-driver-pkg
     - slingshot-firmware-pkg
+    - slingshot-netcfg
     - tenstorrent-pkg
     - xdma-driver-pkg
     - zfs-pkg

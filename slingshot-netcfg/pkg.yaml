@@ -1,0 +1,46 @@
+name: slingshot-netcfg
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+steps:
+  - sources:
+      - url: https://github.com/opencube-horizon/slingshot-netcfg/archive/refs/tags/v{{ .slingshot_netcfg_version }}.tar.gz
+        destination: slingshot-netcfg.tar.gz
+        sha256: "{{ .slingshot_netcfg_sha256 }}"
+        sha512: "{{ .slingshot_netcfg_sha512 }}"
+  # The tools image ships an older Go; go.mod pins go1.27.1, which is fetched
+  # into GOPATH together with the modules while the network is available.
+  - network: default
+    env:
+      GOPATH: /tmp/go
+      GOTOOLCHAIN: go1.27.1
+    cachePaths:
+      - /.cache/go-build
+      - /tmp/go/pkg
+    prepare:
+      - |
+        tar -xzf slingshot-netcfg.tar.gz --strip-components=1
+        go mod download
+        go version
+  - network: none
+    env:
+      GOPATH: /tmp/go
+      GOTOOLCHAIN: go1.27.1
+    cachePaths:
+      - /.cache/go-build
+      - /tmp/go/pkg
+    build:
+      - |
+        for cmd in slingshot-netcfg cxi-rh-supervisor; do
+          CGO_ENABLED=0 go build -trimpath -o $cmd ./cmd/$cmd
+        done
+    install:
+      - |
+        install -D -m 0755 -t /rootfs/usr/bin slingshot-netcfg cxi-rh-supervisor
+    test:
+      - |
+        fhs-validator /rootfs
+finalize:
+  - from: /rootfs
+    to: /
