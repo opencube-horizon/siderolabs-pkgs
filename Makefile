@@ -143,6 +143,7 @@ TARGETS += nvidia-open-gpu-kernel-modules-lts-pkg
 TARGETS += nvidia-open-gpu-kernel-modules-new-feature-pkg
 TARGETS += nvidia-open-gpu-kernel-modules-production-pkg
 TARGETS += px-fuse-pkg
+TARGETS += slingshot-cxi-rh
 TARGETS += slingshot-driver-pkg
 TARGETS += slingshot-firmware-pkg
 TARGETS += slingshot-netcfg

@@ -1,0 +1,105 @@
+name: slingshot-cxi-rh
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+steps:
+  - sources:
+      - url: https://github.com/HewlettPackard/shs-libcxi/archive/refs/tags/release/shs-{{ .slingshot_version }}.tar.gz
+        destination: libcxi.tar.gz
+        sha256: "{{ .slingshot_libcxi_sha256 }}"
+        sha512: "{{ .slingshot_libcxi_sha512 }}"
+      - url: {{ if .slingshot_cassini_headers_ref }}https://github.com/HewlettPackard/shs-cassini-headers/archive/{{ .slingshot_cassini_headers_ref }}.tar.gz{{ else }}https://github.com/HewlettPackard/shs-cassini-headers/archive/refs/tags/release/shs-{{ .slingshot_version }}.tar.gz{{ end }}
+        destination: cassini-headers.tar.gz
+        sha256: "{{ .slingshot_cassini_headers_sha256 }}"
+        sha512: "{{ .slingshot_cassini_headers_sha512 }}"
+      - url: https://github.com/HewlettPackard/shs-cxi-driver/archive/refs/tags/release/shs-{{ .slingshot_version }}.tar.gz
+        destination: cxi-driver.tar.gz
+        sha256: "{{ .slingshot_cxi_driver_sha256 }}"
+        sha512: "{{ .slingshot_cxi_driver_sha512 }}"
+      - url: https://hyperrealm.github.io/libconfig/dist/libconfig-{{ .libconfig_version }}.tar.gz
+        destination: libconfig.tar.gz
+        sha256: "{{ .libconfig_sha256 }}"
+        sha512: "{{ .libconfig_sha512 }}"
+      - url: https://github.com/libuv/libuv/archive/refs/tags/{{ .libuv_version }}.tar.gz
+        destination: libuv.tar.gz
+        sha256: "{{ .libuv_sha256 }}"
+        sha512: "{{ .libuv_sha512 }}"
+      - url: https://github.com/thom311/libnl/releases/download/libnl{{ .libnl_version }}/libnl-{{ .libnl_version | replace "_" "." }}.tar.gz
+        destination: libnl.tar.gz
+        sha256: "{{ .libnl_sha256 }}"
+        sha512: "{{ .libnl_sha512 }}"
+      - url: https://github.com/libfuse/libfuse/releases/download/fuse-{{ .fuse2_version }}/fuse-{{ .fuse2_version }}.tar.gz
+        destination: fuse.tar.gz
+        sha256: "{{ .fuse2_sha256 }}"
+        sha512: "{{ .fuse2_sha512 }}"
+    env:
+      DEPS: /tmp/cxi-rh-deps
+      PKG_CONFIG_PATH: /tmp/cxi-rh-deps/lib/pkgconfig
+    prepare:
+      - |
+        for f in *.tar.gz ; do
+            dirname="${f%.tar.gz}"
+            mkdir -p "${dirname}"
+            tar -xf "${f}" --strip-components=1 -C "${dirname}"
+        done
+
+        # libcxi expects the same sibling layout as the slingshot-driver build
+        ln -sf . cassini-headers/install
+
+        cd libcxi
+        patch -p1 < /pkg/patches/0001-retry_handler-prepare-stats-mount-point.patch
+    build:
+      - |
+        # cxi_rh is linked fully static, so its dependencies are built as
+        # static libraries only and nothing but musl is linked at runtime.
+        static_args="--prefix=${DEPS} --disable-shared --enable-static"
+
+        cd libconfig
+        ./configure ${static_args} --disable-cxx --disable-examples --disable-tests
+        make -j $(nproc) install
+        cd ..
+
+        cd libuv
+        sh autogen.sh
+        ./configure ${static_args}
+        make -j $(nproc) install
+        cd ..
+
+        cd libnl
+        ./configure ${static_args} --disable-cli
+        make -j $(nproc) install
+        cd ..
+
+        cd fuse
+        ./configure ${static_args} --disable-util --disable-example --disable-mtab
+        make -j $(nproc) install
+        cd ..
+
+        cd libcxi
+        autoreconf -ivf
+        # libyaml, libnuma and lm-sensors are only used by the cxi_* utilities, not by cxi_rh
+        ./configure \
+          --prefix=/usr \
+          --sysconfdir=/etc \
+          --disable-shared \
+          --enable-static \
+          --without-systemd \
+          LIBYAML_CFLAGS=" " LIBYAML_LIBS=" " \
+          LIBNUMA_CFLAGS=" " LIBNUMA_LIBS=" " \
+          ac_cv_header_sensors_sensors_h=yes
+        make -j $(nproc) retry_handler/cxi_rh LDFLAGS=-all-static
+    install:
+      - |
+        install -D -m 0755 libcxi/retry_handler/cxi_rh /rootfs/usr/bin/cxi_rh
+        install -D -m 0644 libcxi/retry_handler/cxi_rh.conf /rootfs/etc/cxi_rh.conf
+    test:
+      - |
+        if readelf -l /rootfs/usr/bin/cxi_rh | grep -q 'program interpreter'; then
+          echo "cxi_rh must be statically linked" >&2
+          exit 1
+        fi
+        test -f /rootfs/etc/cxi_rh.conf
+finalize:
+  - from: /rootfs
+    to: /

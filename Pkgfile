@@ -298,6 +298,26 @@ vars:
   slingshot_cxi_driver_sha512:       9cf9bf3ecce1ca6787e060a43d54ce1cf1844740cfe3faa0e00953c73659c1c152dd55b84aaffc94bf240309ae17da6caf88f90490f05546a0f9725d0f3bf299
   slingshot_kfabric_sha256:          5bf59d5dce43c6e19274c5988c46cdc94b7bb8b938cee543bd8fa7c8bd188c06
   slingshot_kfabric_sha512:          c631a65a9521e10a7fbb9a49ce872ca8222eba7ed804179182afeb69a3935f926ba46f364d9ab438507fb37e781492c34584bcaa9818509327cfdd429679bd19
+  slingshot_libcxi_sha256:           7f47b7982aa3e68c092e74d432aac98d841f9982fb8e777e0599d9ccfafb3e76
+  slingshot_libcxi_sha512:           73c06efb5a5d37a83c6d43292b4b2e7aec1cebe7c615e885b3815fad060411146b285f68cf0739c8fb448d5e21dd546dce0cf195ec8278dc2ea0d0eca37e3f9f
+
+  # cxi_rh (slingshot-cxi-rh) static build dependencies
+  # renovate: datasource=github-releases depName=hyperrealm/libconfig
+  libconfig_version: 1.8.3
+  libconfig_sha256: 0ed3e37db12e38b6fd7ca85775283412043069da2edcdb0c0ddcf9160a5dcc71
+  libconfig_sha512: b2189a42ad2cd42a53c97d75c63210fcedd06684a40c599fa51e52aa6dbde5bedbbe5320af1b8c1793ccbe38618f3c1288ff81679e6989f01601634636ccc86e
+  # renovate: datasource=github-tags depName=libuv/libuv
+  libuv_version: v1.53.0
+  libuv_sha256: 279f3f67a24bb9921fe999ca6cd5e332fade8d515873ef9ba054b70e70a31d9e
+  libuv_sha512: 8f26c14b016368a8e382539026e1fa3cf187a7cc8bd8b50498a9b26003e9da3e48a89f4d2032694e5f152cd4177386e259b85e8280cf814153ab58950d205014
+  # renovate: datasource=github-tags extractVersion=^libnl(?<version>.*)$ depName=thom311/libnl
+  libnl_version: 3_12_0
+  libnl_sha256: fc51ca7196f1a3f5fdf6ffd3864b50f4f9c02333be28be4eeca057e103c0dd18
+  libnl_sha512: 6230b8cab608355346030cf32f37c43983b1d1b632cb7677ae383d4f2369b4a3773b35d2d51007d3b9c16f333aaf351682c4602b3d229cd602eec5ad53efd6f3
+  # cxi_rh uses the FUSE 2 API; 2.9.9 is the final FUSE 2 release
+  fuse2_version: 2.9.9
+  fuse2_sha256: d0e69d5d608cc22ff4843791ad097f554dd32540ddc9bed7638cc6fea7c1b4b5
+  fuse2_sha512: 3d82fafd04f2924299bb09d2bb144935fa004a43fb9a6568e2e1cc5a60fded2efa1711029a0d7f12b3e6e4501f7217f2ee3545646d89da8dece083cb390f23e2
 
   # renovate: datasource=github-tags extractVersion=^v(?<version>.*)$ depName=opencube-horizon/slingshot-netcfg
   slingshot_netcfg_version: 0.1.4

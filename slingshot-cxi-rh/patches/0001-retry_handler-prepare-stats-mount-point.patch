@@ -1,0 +1,40 @@
+diff --git a/retry_handler/stats.c b/retry_handler/stats.c
+index b51cd47..cb8d1ed 100644
+--- a/retry_handler/stats.c
++++ b/retry_handler/stats.c
+@@ -7,8 +7,11 @@
+ #include <pthread.h>
+ #include <fuse.h>
+ #include <fuse/fuse_common.h>
++#include <errno.h>
+ #include <stdio.h>
+ #include <unistd.h>
++#include <sys/mount.h>
++#include <sys/stat.h>
+ #include <sys/types.h>
+ #include <time.h>
+ #include <string.h>
+@@ -372,6 +375,23 @@ int stats_init(struct retry_handler *rh)
+ 		goto free_args;
+ 	}
+ 
++	/* Do what the systemd unit does in ExecStartPre= (fusermount -u,
++	 * mkdir -p), so cxi_rh can run without a shell or coreutils:
++	 * detach a stale mount left by a previous instance, then make
++	 * sure the mount point exists.
++	 */
++	if (umount2(rh_stats_dir, MNT_DETACH) && errno != EINVAL &&
++	    errno != ENOENT)
++		rh_printf(rh, LOG_WARNING, "Unmount of stale %s failed: %s\n",
++			  rh_stats_dir, strerror(errno));
++
++	if (mkdir(rh_stats_dir, 0755) && errno != EEXIST) {
++		rh_printf(rh, LOG_ERR, "Creating %s failed: %s\n",
++			  rh_stats_dir, strerror(errno));
++		ret = -1;
++		goto free_args;
++	}
++
+ 	rh->stats_chan = fuse_mount(rh_stats_dir, &args);
+ 	if (rh->stats_chan == NULL) {
+ 		rh_printf(rh, LOG_ERR,
