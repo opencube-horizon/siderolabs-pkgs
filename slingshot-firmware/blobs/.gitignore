@@ -1,0 +1,6 @@
+# Proprietary Cassini SerDes/SBus firmware, not redistributable: place these
+# files here before building slingshot-firmware-pkg.
+sbus_master.0x1021_2001.rom.bin
+sbus_master.0x1028_2001.rom.bin
+serdes.0x109E_208D.rom.bin
+serdes.0x10A8_208D.rom.bin
