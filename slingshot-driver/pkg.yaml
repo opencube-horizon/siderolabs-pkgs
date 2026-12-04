@@ -57,7 +57,7 @@ steps:
 
         # apply sl-driver patches
         cd sl-driver
-        patch -p1 < /pkg/patches/0101-sl-kernel-timer-update.patch
+        patch -p1 < /pkg/patches/0101-sl-fix-uninitialized-rtn.patch
         cd ..
 
         # apply cxi-driver patches
@@ -76,6 +76,8 @@ steps:
     build:
       - |
         make -j $(nproc) -C slingshot_base_link KDIR=/src SBL_EXTERNAL_BUILD=1 PLATFORM_CASSINI_HW=1 STAGING_DIR="${PWD}/slingshot_base_link/staging_dir" NO_BUILD_TESTS=1 stage_install
+        # cxi-driver 14.0.1 expects the newer (Linux-tree) ss-sbl layout, ss-sbl 14.0.1 is still flat
+        install -D -m 644 slingshot_base_link/Module.symvers slingshot_base_link/drivers/net/ethernet/hpe/sbl/Module.symvers
         make -j $(nproc) -C sl-driver KDIR=/src STAGING_DIR="${PWD}/sl-driver/staging_dir" NO_BUILD_TESTS=1 stage_install ARCH="${ARCH}"
         make -j $(nproc) -C cxi-driver KDIR=/src NO_BUILD_TESTS=1 SUBDIRS="drivers/net/ethernet/hpe/ss1"
         make -j $(nproc) -C kfabric KDIR=/src NO_BUILD_TESTS=1

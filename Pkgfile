@@ -285,19 +285,19 @@ vars:
   runc_sha512: d10d1dd8eafb72b16c7fb54f1b60549dd1475c4e3e47f51363eab700281243bc980cc967a20c1d8dec038a94a893f8a1b00eb0c6aec7bbd2052aaa2e5331f403
 
   # renovate: datasource=git-tags extractVersion=^release/shs-(?<version>.*)$ depName=https://github.com/HewlettPackard/shs-cassini-headers.git
-  slingshot_version: 14.0.0
-  slingshot_firmware_cassini_sha256: ac94b214a30862241b46c90eaf204e95f8b586aaaa2f20a8223b970cde386780
-  slingshot_firmware_cassini_sha512: 227a2962cbf3c9d66c5de1e1c7599048ccdad2fe9e9e449fd1d14e2994b397307822cc2707519158369bf3af2703bd5190b75fe53b16f2eedf0a9c2a9c3666c7
-  slingshot_base_link_sha256:        881d08aa60c052326f1774b23e560e07714e1517131f05f11c872808303f8715
-  slingshot_base_link_sha512:        610499e63d507a2b03eb64190a011377cf9be34c89fd01bdbce62a2de5e87dc6db76c16d2aa55b3b35587775ee759644c4256ef4b7c51bebc73298ef315c0708
-  slingshot_cassini_headers_sha256:  0ae45ae995eadc8aefeeeec59c24984909fe0325b97449f8522a3ff32557672f
-  slingshot_cassini_headers_sha512:  0177db0a2c94a9a5acdc1ce7aa3f499a65c9098ea4f77e8272f16db5de79957eada2606e83159c96be1d29c0185a39a6f56bc4de9f5f9d46a3ef1b4cb787feec
-  slingshot_sl_driver_sha256:        9b7dd31eff80986d624a457d75b837c115fa3859da3e9fe5f6d0aff3ab408607
-  slingshot_sl_driver_sha512:        38e67086dd31816d9880f25ecc18637e9d06453a3526e5469c6d3b304358cab053de895244d0de108e639dbb7c808b6820e986771b893ccb3e86ade9a6d17a22
-  slingshot_cxi_driver_sha256:       f6f9c4484381bcf0db8af159992038aa10ab718dae63b9781ace479de96a0bed
-  slingshot_cxi_driver_sha512:       6f33b5dac79beb9068c2e0521bf3b06cb1e822e7e45e8386e440a47f4bdf763a1f5837df102b416256961f98b8a1793419869243532417747267b78e7aafbee4
-  slingshot_kfabric_sha256:          4ad7dc21ccf133cc42143c97b0bc462aa4cd11b3617fee60b5f290bad25d2b9a
-  slingshot_kfabric_sha512:          7748b212c2013cafd8ede72548e91718cc67284bbd8729ea2a5dfbb18afa196e7c2bbcd090f605653ef20c1bf744b3a0374ab8d1afd8fa82e6e4a2386c0ce111
+  slingshot_version: 14.0.1
+  slingshot_firmware_cassini_sha256: 33f6553d69df1fa4bc2f88603f2d17704d31ff1510c43e9e5b84a4aaa36c7edd
+  slingshot_firmware_cassini_sha512: 99669e31e35c6c86a157ac91f6b59df87d7a2a727d4831798886eb88a7fa59ca61c78a5036296d3853cf045105bfcf4dba3c48d728daf7f0b8a1e333fbf65b24
+  slingshot_base_link_sha256:        11854394d4793e96e337d7b1ddb8bb69cadff23570ffa5ae53d0c1f466e2226e
+  slingshot_base_link_sha512:        2c62ef43f64a204b2eab9f1f9c7397aef48481fd0416ad2802e73cf2e081d9d10d2ffdbfbe015d435ed55d71d9388b0d0313c23c32b7cf8e64138f888ed9dcd4
+  slingshot_cassini_headers_sha256:  63542c8d093ac49846bdfea7747c0f7c142e3bf73d5dfe3e9d3d7415708b3d19
+  slingshot_cassini_headers_sha512:  bf75772d795644d7fbda5e3033fd6786ac4649c8cfc86d1447b87027c32855a5f31ca48ab542be6bd01a96b95383562c3417353643e9eb56f749a736138ab0e1
+  slingshot_sl_driver_sha256:        7a53b369cc9dfcd1e0af0f43582b445a0088583b54d32442642849a8646b90b9
+  slingshot_sl_driver_sha512:        2e13e0cebd4c01b373b6782c658ca64706afb26bba9d83a9d251884862294b4b27a3f458063d389d08bc45e0006523d2e1c1ff141c181dbeea8044be54552358
+  slingshot_cxi_driver_sha256:       3f197a1ab91156af0b71ddd9fbfadf9cff96092e046973c535a6a358d49cfa7e
+  slingshot_cxi_driver_sha512:       9cf9bf3ecce1ca6787e060a43d54ce1cf1844740cfe3faa0e00953c73659c1c152dd55b84aaffc94bf240309ae17da6caf88f90490f05546a0f9725d0f3bf299
+  slingshot_kfabric_sha256:          5bf59d5dce43c6e19274c5988c46cdc94b7bb8b938cee543bd8fa7c8bd188c06
+  slingshot_kfabric_sha512:          c631a65a9521e10a7fbb9a49ce872ca8222eba7ed804179182afeb69a3935f926ba46f364d9ab438507fb37e781492c34584bcaa9818509327cfdd429679bd19
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.3
