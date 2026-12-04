@@ -1,0 +1,187 @@
+diff --git a/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_lgrp.c b/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_lgrp.c
+index 8c8226d..4a94d8c 100644
+--- a/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_lgrp.c
++++ b/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_lgrp.c
+@@ -99,7 +99,7 @@ void sl_core_data_lgrp_connect_id_set(u8 ldev_num, u8 lgrp_num, const char *conn
+ 	core_lgrp = sl_core_lgrp_get(ldev_num, lgrp_num);
+ 
+ 	spin_lock_irqsave(&(core_lgrp->log_lock), irq_flags);
+-	strncpy(core_lgrp->log_connect_id, connect_id, SL_LOG_CONNECT_ID_LEN);
++	strscpy_pad(core_lgrp->log_connect_id, connect_id);
+ 	spin_unlock_irqrestore(&(core_lgrp->log_lock), irq_flags);
+ 
+ 	sl_core_log_dbg(core_lgrp, LOG_NAME, "connect_id = %s", connect_id);
+diff --git a/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_link.c b/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_link.c
+index 2a7c228..f2f8aff 100644
+--- a/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_link.c
++++ b/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_link.c
+@@ -49,8 +49,7 @@ static DEFINE_SPINLOCK(core_links_lock);
+ 		(_link)->timers[_timer_num].data.link      = _link;      \
+ 		(_link)->timers[_timer_num].data.timer_num = _timer_num; \
+ 		(_link)->timers[_timer_num].data.work_num  = _work_num;  \
+-		strncpy((_link)->timers[_timer_num].data.log,            \
+-			_log, SL_CORE_TIMER_LINK_LOG_SIZE);              \
++		strscpy_pad((_link)->timers[_timer_num].data.log, _log); \
+ 	} while (0)
+ #define SL_CORE_INTR_INIT(_link, _intr_num, _work_num, _log)           \
+ 	do {                                                           \
+@@ -59,8 +58,7 @@ static DEFINE_SPINLOCK(core_links_lock);
+ 		(_link)->intrs[_intr_num].data.link     = _link;       \
+ 		(_link)->intrs[_intr_num].data.intr_num = _intr_num;   \
+ 		(_link)->intrs[_intr_num].data.work_num = _work_num;   \
+-		strncpy((_link)->intrs[_intr_num].data.log,            \
+-			_log, SL_CORE_HW_INTR_LOG_SIZE);               \
++		strscpy_pad((_link)->intrs[_intr_num].data.log, _log); \
+ 	} while (0)
+ 
+ static int sl_core_data_link_init(struct sl_core_lgrp *core_lgrp, u8 link_num, struct sl_core_link *core_link)
+diff --git a/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_llr.c b/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_llr.c
+index 76e9e7b..6313dc9 100644
+--- a/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_llr.c
++++ b/drivers/net/ethernet/hpe/sl/core/data/sl_core_data_llr.c
+@@ -29,8 +29,7 @@ static DEFINE_SPINLOCK(core_llrs_lock);
+ 		(_llr)->timers[_timer_num].data.core_llr   = _llr;       \
+ 		(_llr)->timers[_timer_num].data.timer_num  = _timer_num; \
+ 		(_llr)->timers[_timer_num].data.work_num   = _work_num;  \
+-		strncpy((_llr)->timers[_timer_num].data.log,             \
+-			_log, SL_CORE_TIMER_LLR_LOG_SIZE);               \
++		strscpy_pad((_llr)->timers[_timer_num].data.log, _log); \
+ 	} while (0)
+ #define SL_CORE_INTR_LLR_INIT(_llr, _intr_num, _work_num, _log)           \
+ 	do {                                                              \
+@@ -39,8 +38,7 @@ static DEFINE_SPINLOCK(core_llrs_lock);
+ 		(_llr)->intrs[_intr_num].data.core_llr = _llr;            \
+ 		(_llr)->intrs[_intr_num].data.intr_num = _intr_num;       \
+ 		(_llr)->intrs[_intr_num].data.work_num = _work_num;       \
+-		strncpy((_llr)->intrs[_intr_num].data.log,                \
+-			_log, SL_CORE_HW_INTR_LLR_LOG_SIZE);              \
++		strscpy_pad((_llr)->intrs[_intr_num].data.log, _log); \
+ 	} while (0)
+ 
+ int sl_core_data_llr_new(u8 ldev_num, u8 lgrp_num, u8 llr_num)
+diff --git a/drivers/net/ethernet/hpe/sl/ctrl/sl_ctrl_lgrp.c b/drivers/net/ethernet/hpe/sl/ctrl/sl_ctrl_lgrp.c
+index 2b22b81..d526d32 100644
+--- a/drivers/net/ethernet/hpe/sl/ctrl/sl_ctrl_lgrp.c
++++ b/drivers/net/ethernet/hpe/sl/ctrl/sl_ctrl_lgrp.c
+@@ -236,7 +236,7 @@ int sl_ctrl_lgrp_connect_id_set(u8 ldev_num, u8 lgrp_num, const char *connect_id
+ 	}
+ 
+ 	spin_lock_irqsave(&ctrl_lgrp->log_lock, irq_flags);
+-	strncpy(ctrl_lgrp->log_connect_id, connect_id, SL_LOG_CONNECT_ID_LEN);
++	strscpy_pad(ctrl_lgrp->log_connect_id, connect_id);
+ 	spin_unlock_irqrestore(&ctrl_lgrp->log_lock, irq_flags);
+ 
+ 	sl_media_lgrp_connect_id_set(ldev_num, lgrp_num, connect_id);
+diff --git a/drivers/net/ethernet/hpe/sl/media/data/sl_media_data_lgrp.c b/drivers/net/ethernet/hpe/sl/media/data/sl_media_data_lgrp.c
+index 2687dbd..06aaee3 100644
+--- a/drivers/net/ethernet/hpe/sl/media/data/sl_media_data_lgrp.c
++++ b/drivers/net/ethernet/hpe/sl/media/data/sl_media_data_lgrp.c
+@@ -96,7 +96,7 @@ void sl_media_data_lgrp_connect_id_set(struct sl_media_lgrp *media_lgrp, const c
+ 	unsigned long irq_flags;
+ 
+ 	spin_lock_irqsave(&(media_lgrp->log_lock), irq_flags);
+-	strncpy(media_lgrp->connect_id, connect_id, SL_LOG_CONNECT_ID_LEN);
++	strscpy_pad(media_lgrp->connect_id, connect_id);
+ 	spin_unlock_irqrestore(&(media_lgrp->log_lock), irq_flags);
+ 
+ 	sl_media_log_dbg(media_lgrp, SL_MEDIA_DATA_LGRP_LOG_NAME, "connect_id = %s", connect_id);
+diff --git a/drivers/net/ethernet/hpe/sl/media/data/switch/sl_media_data_jack.c b/drivers/net/ethernet/hpe/sl/media/data/switch/sl_media_data_jack.c
+index 22d2572..8277e48 100644
+--- a/drivers/net/ethernet/hpe/sl/media/data/switch/sl_media_data_jack.c
++++ b/drivers/net/ethernet/hpe/sl/media/data/switch/sl_media_data_jack.c
+@@ -757,9 +757,9 @@ int sl_media_data_jack_online(void *hdl, u8 ldev_num, u8 jack_num)
+ 					   SL_MEDIA_SPEEDS_SUPPORT_BJ_100G |
+ 					   SL_MEDIA_SPEEDS_SUPPORT_CD_50G;
+ 		media_attr.max_speed     = SL_MEDIA_SPEEDS_SUPPORT_CK_400G;
+-		strncpy(media_attr.serial_num_str, "AK20212120", sizeof(media_attr.serial_num_str));
+-		strncpy(media_attr.hpe_pn_str, "PK60821-555", sizeof(media_attr.hpe_pn_str));
+-		strncpy(media_attr.date_code_str, "08-19-21", sizeof(media_attr.date_code_str));
++		strtomem_pad(media_attr.serial_num_str, "AK20212120", 0);
++		strtomem_pad(media_attr.hpe_pn_str, "PK60821-555", 0);
++		strtomem_pad(media_attr.date_code_str, "08-19-21", 0);
+ 		memset(media_attr.fw_ver, 0, sizeof(media_attr.fw_ver));
+ 	}
+ 
+diff --git a/drivers/net/ethernet/hpe/sl/media/nic/sl_media_jack.c b/drivers/net/ethernet/hpe/sl/media/nic/sl_media_jack.c
+index bed5308..763fa16 100644
+--- a/drivers/net/ethernet/hpe/sl/media/nic/sl_media_jack.c
++++ b/drivers/net/ethernet/hpe/sl/media/nic/sl_media_jack.c
+@@ -123,9 +123,9 @@ int sl_media_jack_cable_insert(u8 ldev_num, u8 lgrp_num, u8 jack_num,
+ 					   SL_MEDIA_SPEEDS_SUPPORT_CD_50G;
+ 		media_attr.max_speed     = SL_MEDIA_SPEEDS_SUPPORT_CK_400G;
+ 		media_attr.jack_type     = SL_MEDIA_JACK_TYPE_BACKPLANE;
+-		strncpy(media_attr.serial_num_str, "AK20212120", sizeof(media_attr.serial_num_str));
+-		strncpy(media_attr.hpe_pn_str, "PK60821-555", sizeof(media_attr.hpe_pn_str));
+-		strncpy(media_attr.date_code_str, "08-19-21", sizeof(media_attr.date_code_str));
++		strtomem_pad(media_attr.serial_num_str, "AK20212120", 0);
++		strtomem_pad(media_attr.hpe_pn_str, "PK60821-555", 0);
++		strtomem_pad(media_attr.date_code_str, "08-19-21", 0);
+ 		memset(media_attr.fw_ver, 0, sizeof(media_attr.fw_ver));
+ 	} else {
+ 		memcpy(media_jack->eeprom_page0, eeprom_page0, SL_MEDIA_EEPROM_PAGE_SIZE);
+diff --git a/drivers/net/ethernet/hpe/sl/media/sl_media_lgrp.c b/drivers/net/ethernet/hpe/sl/media/sl_media_lgrp.c
+index b48433c..108882c 100644
+--- a/drivers/net/ethernet/hpe/sl/media/sl_media_lgrp.c
++++ b/drivers/net/ethernet/hpe/sl/media/sl_media_lgrp.c
+@@ -253,10 +253,12 @@ int sl_media_lgrp_vendor_pn_str_get(struct sl_media_lgrp *media_lgrp, char *vend
+ 	spin_lock(&media_lgrp->media_jack->data_lock);
+ 	switch (media_lgrp->cable_info->real_cable_status) {
+ 	case CABLE_MEDIA_ATTR_ADDED:
+-		strncpy(vendor_pn_str, media_lgrp->cable_info->media_attr.vendor_pn_str, SL_MEDIA_VENDOR_PN_SIZE);
++		memcpy_and_pad(vendor_pn_str, SL_MEDIA_VENDOR_PN_SIZE, media_lgrp->cable_info->media_attr.vendor_pn_str,
++		               strnlen(media_lgrp->cable_info->media_attr.vendor_pn_str, SL_MEDIA_VENDOR_PN_SIZE), 0);
+ 		break;
+ 	case CABLE_MEDIA_ATTR_STASHED:
+-		strncpy(vendor_pn_str, media_lgrp->cable_info->stashed_media_attr.vendor_pn_str, SL_MEDIA_VENDOR_PN_SIZE);
++		memcpy_and_pad(vendor_pn_str, SL_MEDIA_VENDOR_PN_SIZE, media_lgrp->cable_info->stashed_media_attr.vendor_pn_str,
++		               strnlen(media_lgrp->cable_info->stashed_media_attr.vendor_pn_str, SL_MEDIA_VENDOR_PN_SIZE), 0);
+ 		break;
+ 	default:
+ 		memset(vendor_pn_str, '0', SL_MEDIA_VENDOR_PN_SIZE - 2);
+@@ -344,12 +346,12 @@ int sl_media_lgrp_serial_num_str_get(struct sl_media_lgrp *media_lgrp, char *ser
+ 	spin_lock(&media_lgrp->media_jack->data_lock);
+ 	switch (media_lgrp->cable_info->real_cable_status) {
+ 	case CABLE_MEDIA_ATTR_ADDED:
+-		strncpy(serial_num_str,
+-			media_lgrp->cable_info->media_attr.serial_num_str, SL_MEDIA_SERIAL_NUM_SIZE);
++		memcpy_and_pad(serial_num_str, SL_MEDIA_SERIAL_NUM_SIZE, media_lgrp->cable_info->media_attr.serial_num_str,
++		               strnlen(media_lgrp->cable_info->media_attr.serial_num_str, SL_MEDIA_SERIAL_NUM_SIZE), 0);
+ 		break;
+ 	case CABLE_MEDIA_ATTR_STASHED:
+-		strncpy(serial_num_str,
+-			media_lgrp->cable_info->stashed_media_attr.serial_num_str, SL_MEDIA_SERIAL_NUM_SIZE);
++		memcpy_and_pad(serial_num_str, SL_MEDIA_SERIAL_NUM_SIZE, media_lgrp->cable_info->stashed_media_attr.serial_num_str,
++		               strnlen(media_lgrp->cable_info->stashed_media_attr.serial_num_str, SL_MEDIA_SERIAL_NUM_SIZE), 0);
+ 		break;
+ 	default:
+ 		memset(serial_num_str, '0', (SL_MEDIA_SERIAL_NUM_SIZE - 1));
+@@ -365,10 +367,12 @@ int sl_media_lgrp_hpe_pn_str_get(struct sl_media_lgrp *media_lgrp, char *hpe_pn_
+ 	spin_lock(&media_lgrp->media_jack->data_lock);
+ 	switch (media_lgrp->cable_info->real_cable_status) {
+ 	case CABLE_MEDIA_ATTR_ADDED:
+-		strncpy(hpe_pn_str, media_lgrp->cable_info->media_attr.hpe_pn_str, SL_MEDIA_HPE_PN_SIZE);
++		memcpy_and_pad(hpe_pn_str, SL_MEDIA_HPE_PN_SIZE, media_lgrp->cable_info->media_attr.hpe_pn_str,
++		               strnlen(media_lgrp->cable_info->media_attr.hpe_pn_str, SL_MEDIA_HPE_PN_SIZE), 0);
+ 		break;
+ 	case CABLE_MEDIA_ATTR_STASHED:
+-		strncpy(hpe_pn_str, media_lgrp->cable_info->stashed_media_attr.hpe_pn_str, SL_MEDIA_HPE_PN_SIZE);
++		memcpy_and_pad(hpe_pn_str, SL_MEDIA_HPE_PN_SIZE, media_lgrp->cable_info->stashed_media_attr.hpe_pn_str,
++		               strnlen(media_lgrp->cable_info->stashed_media_attr.hpe_pn_str, SL_MEDIA_HPE_PN_SIZE), 0);
+ 		break;
+ 	default:
+ 		memset(hpe_pn_str, '0', SL_MEDIA_HPE_PN_SIZE - 2);
+@@ -449,10 +453,12 @@ int sl_media_lgrp_date_code_str_get(struct sl_media_lgrp *media_lgrp, char *date
+ 	spin_lock(&media_lgrp->media_jack->data_lock);
+ 	switch (media_lgrp->cable_info->real_cable_status) {
+ 	case CABLE_MEDIA_ATTR_ADDED:
+-		strncpy(date_code_str, media_lgrp->cable_info->media_attr.date_code_str, SL_MEDIA_DATE_CODE_SIZE);
++		memcpy_and_pad(date_code_str, SL_MEDIA_DATE_CODE_SIZE, media_lgrp->cable_info->media_attr.date_code_str,
++		               strnlen(media_lgrp->cable_info->media_attr.date_code_str, SL_MEDIA_DATE_CODE_SIZE), 0);
+ 		break;
+ 	case CABLE_MEDIA_ATTR_STASHED:
+-		strncpy(date_code_str, media_lgrp->cable_info->stashed_media_attr.date_code_str, SL_MEDIA_DATE_CODE_SIZE);
++		memcpy_and_pad(date_code_str, SL_MEDIA_DATE_CODE_SIZE, media_lgrp->cable_info->stashed_media_attr.date_code_str,
++		               strnlen(media_lgrp->cable_info->stashed_media_attr.date_code_str, SL_MEDIA_DATE_CODE_SIZE), 0);
+ 		break;
+ 	default:
+ 		memset(date_code_str, '0', SL_MEDIA_DATE_CODE_SIZE - 2);

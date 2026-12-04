@@ -52,12 +52,14 @@ steps:
         # apply slingshot_base_link patches
         cd slingshot_base_link
         patch -p1 < /pkg/patches/0003-slingshot_base_link-fix-clang-fallthrough.patch
+        patch -p1 < /pkg/patches/0004-slingshot_base_link-replace-strncpy.patch
         patch -p1 < /pkg/patches/0100-sbl-kernel-timer-update.patch
         cd ..
 
         # apply sl-driver patches
         cd sl-driver
         patch -p1 < /pkg/patches/0101-sl-fix-uninitialized-rtn.patch
+        patch -p1 < /pkg/patches/0105-sl-replace-strncpy.patch
         cd ..
 
         # apply cxi-driver patches

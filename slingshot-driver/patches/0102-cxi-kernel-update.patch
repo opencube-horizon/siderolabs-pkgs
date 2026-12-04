@@ -1,3 +1,5 @@
+diff --git a/drivers/net/ethernet/hpe/ss1/cass_core.h b/drivers/net/ethernet/hpe/ss1/cass_core.h
+index df6f136..edac20e 100644
 --- a/drivers/net/ethernet/hpe/ss1/cass_core.h
 +++ b/drivers/net/ethernet/hpe/ss1/cass_core.h
 @@ -19,6 +19,30 @@
@@ -29,9 +31,9 @@
 +#endif
 +#endif
  #include <linux/socket.h>
+ #include <linux/i2c.h>
  
- #include "cxi_link.h"
-@@ -223,7 +247,8 @@ static inline void pci_disable_pcie_error_reporting(void *p) {}
+@@ -235,7 +259,8 @@ static inline void pci_disable_pcie_error_reporting(void *p) {}
  #define CTS_AVAIL (C_NUM_CTS - 1) /* CT 0 invalid */
  #define EQS_AVAIL (C_NUM_EQS - 1) /* EQ 0 invalid */
  
@@ -41,6 +43,8 @@
  
  /* Current devices have up to 31 sensors */
  #define CASS_MAX_SENSORS 32
+diff --git a/drivers/net/ethernet/hpe/ss1/cass_dma_buf.c b/drivers/net/ethernet/hpe/ss1/cass_dma_buf.c
+index d22bd65..98a22f1 100644
 --- a/drivers/net/ethernet/hpe/ss1/cass_dma_buf.c
 +++ b/drivers/net/ethernet/hpe/ss1/cass_dma_buf.c
 @@ -4,7 +4,7 @@
@@ -52,6 +56,21 @@
  #endif
  
  /* This macro is needed for dma-buf.h but is defined is such a way that it is
+@@ -51,7 +51,12 @@ static void cxi_dma_buf_move_notify(struct dma_buf_attachment *attach)
+ 
+ static const struct dma_buf_attach_ops cxi_dma_buf_attach_ops = {
+ 	.allow_peer2peer = 1,
++/* renamed to invalidate_mappings in Linux 6.19 (backport of upstream 70db2d3) */
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
++	.invalidate_mappings = cxi_dma_buf_move_notify,
++#else
+ 	.move_notify = cxi_dma_buf_move_notify,
++#endif
+ };
+ 
+ void cxi_dmabuf_put_pages(struct cxi_md_priv *md_priv)
+diff --git a/drivers/net/ethernet/hpe/ss1/cass_irq.c b/drivers/net/ethernet/hpe/ss1/cass_irq.c
+index c8ccd89..eb30d62 100644
 --- a/drivers/net/ethernet/hpe/ss1/cass_irq.c
 +++ b/drivers/net/ethernet/hpe/ss1/cass_irq.c
 @@ -126,7 +126,7 @@ void cass_comp_irq_detach(struct cass_dev *hw, struct cass_irq *irq,
@@ -63,3 +82,40 @@
  	int nvecs_res = 0;
  	int nvecs_min = 0;
  	int nvecs_max = 0;
+diff --git a/drivers/net/ethernet/hpe/ss1/cass_sriov.c b/drivers/net/ethernet/hpe/ss1/cass_sriov.c
+index d2930e9..7a03bff 100644
+--- a/drivers/net/ethernet/hpe/ss1/cass_sriov.c
++++ b/drivers/net/ethernet/hpe/ss1/cass_sriov.c
+@@ -27,6 +27,14 @@
+ #include "cass_core.h"
+ #include "cxi_core.h"
+ 
++/* kernel_bind/kernel_connect take struct sockaddr_unsized * since Linux 6.19
++ * (backport of upstream shs-cxi-driver 70db2d3, gated on the vanilla version) */
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
++#define CXI_SOCKADDR(a) ((struct sockaddr_unsized *)(a))
++#else
++#define CXI_SOCKADDR(a) ((struct sockaddr *)(a))
++#endif
++
+ /* TODO: make port configurable? (0x17db is arbitrary, taken from C1 PCI vendor ID) */
+ #define CXI_SRIOV_VSOCK_PORT 0x17db
+ 
+@@ -275,7 +283,7 @@ static int pf_vf_listener(void *data)
+ 		return rc;
+ 	}
+ 
+-	rc = kernel_bind(hw->vf_sock, (struct sockaddr *)&myaddr, sizeof(myaddr));
++	rc = kernel_bind(hw->vf_sock, CXI_SOCKADDR(&myaddr), sizeof(myaddr));
+ 	if (rc < 0) {
+ 		cxidev_err(&hw->cdev, "vf listener socket bind error: %d", rc);
+ 		goto release_sock;
+@@ -481,7 +489,7 @@ int cass_vf_init(struct cass_dev *hw)
+ 
+ 	hw->vf_sock->sk->sk_rcvtimeo = CXI_SRIOV_VF_TIMEOUT;
+ 
+-	rc = kernel_connect(hw->vf_sock, (struct sockaddr *) &addr, sizeof(addr), 0);
++	rc = kernel_connect(hw->vf_sock, CXI_SOCKADDR(&addr), sizeof(addr), 0);
+ 	if (rc < 0) {
+ 		cxidev_err(&hw->cdev, "vf socket connect failed: %d", rc);
+ 		goto sock_release;
