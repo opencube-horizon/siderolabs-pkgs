@@ -31,6 +31,11 @@ steps:
         destination: kfabric.tar.gz
         sha256: "{{ .slingshot_kfabric_sha256 }}"
         sha512: "{{ .slingshot_kfabric_sha512 }}"
+      # kdreg2: memory registration monitor for libfabric >= 2.7 (/dev/kdreg2); built, not loaded
+      - url: https://github.com/HewlettPackard/shs-kdreg2/archive/refs/tags/release/shs-{{ .slingshot_version }}.tar.gz
+        destination: kdreg2.tar.gz
+        sha256: "{{ .slingshot_kdreg2_sha256 }}"
+        sha512: "{{ .slingshot_kdreg2_sha512 }}"
 
   - env:
       ARCH: {{ if eq .ARCH "aarch64"}}arm64{{ else if eq .ARCH "x86_64" }}x86_64{{ else }}unsupported{{ end }}
@@ -59,6 +64,7 @@ steps:
         make -j $(nproc) -C sl-driver KDIR=/src STAGING_DIR="${PWD}/sl-driver/staging_dir" NO_BUILD_TESTS=1 stage_install ARCH="${ARCH}"
         make -j $(nproc) -C cxi-driver KDIR=/src NO_BUILD_TESTS=1 SUBDIRS="drivers/net/ethernet/hpe/ss1"
         make -j $(nproc) -C kfabric KDIR=/src NO_BUILD_TESTS=1
+        make -j $(nproc) -C kdreg2 KDIR=/src modules
 
     install:
       - |
@@ -72,6 +78,7 @@ steps:
         make -C /src M="${PWD}/sl-driver/drivers/net/ethernet/hpe/sl" modules_install DESTDIR="/rootfs" INSTALL_MOD_PATH=/rootfs/usr INSTALL_MOD_DIR=extras INSTALL_MOD_STRIP=1 CONFIG_MODULE_SIG_ALL=Y
         make -C /src M="${PWD}/cxi-driver/drivers/net/ethernet/hpe/ss1" modules_install DESTDIR="/rootfs" INSTALL_MOD_PATH=/rootfs/usr INSTALL_MOD_DIR=extras INSTALL_MOD_STRIP=1 CONFIG_MODULE_SIG_ALL=Y
         make -C /src M="${PWD}/kfabric" modules_install DESTDIR="/rootfs" INSTALL_MOD_PATH=/rootfs/usr INSTALL_MOD_DIR=extras INSTALL_MOD_STRIP=1 CONFIG_MODULE_SIG_ALL=Y
+        make -C /src M="${PWD}/kdreg2" modules_install DESTDIR="/rootfs" INSTALL_MOD_PATH=/rootfs/usr INSTALL_MOD_DIR=extras INSTALL_MOD_STRIP=1 CONFIG_MODULE_SIG_ALL=Y
 
         # udev: rename CXI/Slingshot PCI net interfaces to hsnN
         install -d /rootfs/usr/lib/udev/rules.d /rootfs/usr/lib/udev

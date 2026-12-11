@@ -302,6 +302,8 @@ vars:
   slingshot_kfabric_sha512:          46514afebad71455a2bcdec3c5bb3adcc4e37987f745b2ddec923f03e4c8a7a99db20d7609ab2fb44eac985cd246d3b1ed7a1c9a509c93f9ec9c3bccf7e2e889
   slingshot_libcxi_sha256:           f523805fa9ed531c80a788ceeb09b92d3f5741d45e8c39c4c9db4e7c44612969
   slingshot_libcxi_sha512:           f0c9ed96bd95203540949fa80740c0d0fd86049538843ee246d021ae5518c310e491bf61663caa2f1f88ca4cfbcbab171c930554a1ef679c4e0567d166dad9b3
+  slingshot_kdreg2_sha256:           f56402c7d8a4d4d537702ef99c67531684962aa6e3aa572688b141332f7b95c6
+  slingshot_kdreg2_sha512:           3664c107d4c6db1549660a95e421fb76e957087ed4cfe68d1d854f12b86ad94b7d59fe2780a8929aefdfbe81f86ba36b74d546907bb796bd85f7b7a5ee057656
 
   # cxi_rh (slingshot-cxi-rh) static build dependencies
   # renovate: datasource=github-releases depName=hyperrealm/libconfig
