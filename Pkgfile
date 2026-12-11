@@ -285,21 +285,23 @@ vars:
   runc_sha512: d10d1dd8eafb72b16c7fb54f1b60549dd1475c4e3e47f51363eab700281243bc980cc967a20c1d8dec038a94a893f8a1b00eb0c6aec7bbd2052aaa2e5331f403
 
   # renovate: datasource=git-tags extractVersion=^release/shs-(?<version>.*)$ depName=https://github.com/HewlettPackard/shs-cassini-headers.git
-  slingshot_version: 14.0.1
+  slingshot_version: 15.0.0
+  # no 15.0.0 tag in shs-firmware-cassini2-devel (headers only); 14.0.1 is the latest
+  slingshot_firmware_cassini_ref: refs/tags/release/shs-14.0.1
   slingshot_firmware_cassini_sha256: 33f6553d69df1fa4bc2f88603f2d17704d31ff1510c43e9e5b84a4aaa36c7edd
   slingshot_firmware_cassini_sha512: 99669e31e35c6c86a157ac91f6b59df87d7a2a727d4831798886eb88a7fa59ca61c78a5036296d3853cf045105bfcf4dba3c48d728daf7f0b8a1e333fbf65b24
-  slingshot_base_link_sha256:        11854394d4793e96e337d7b1ddb8bb69cadff23570ffa5ae53d0c1f466e2226e
-  slingshot_base_link_sha512:        2c62ef43f64a204b2eab9f1f9c7397aef48481fd0416ad2802e73cf2e081d9d10d2ffdbfbe015d435ed55d71d9388b0d0313c23c32b7cf8e64138f888ed9dcd4
-  slingshot_cassini_headers_sha256:  63542c8d093ac49846bdfea7747c0f7c142e3bf73d5dfe3e9d3d7415708b3d19
-  slingshot_cassini_headers_sha512:  bf75772d795644d7fbda5e3033fd6786ac4649c8cfc86d1447b87027c32855a5f31ca48ab542be6bd01a96b95383562c3417353643e9eb56f749a736138ab0e1
-  slingshot_sl_driver_sha256:        7a53b369cc9dfcd1e0af0f43582b445a0088583b54d32442642849a8646b90b9
-  slingshot_sl_driver_sha512:        2e13e0cebd4c01b373b6782c658ca64706afb26bba9d83a9d251884862294b4b27a3f458063d389d08bc45e0006523d2e1c1ff141c181dbeea8044be54552358
-  slingshot_cxi_driver_sha256:       3f197a1ab91156af0b71ddd9fbfadf9cff96092e046973c535a6a358d49cfa7e
-  slingshot_cxi_driver_sha512:       9cf9bf3ecce1ca6787e060a43d54ce1cf1844740cfe3faa0e00953c73659c1c152dd55b84aaffc94bf240309ae17da6caf88f90490f05546a0f9725d0f3bf299
-  slingshot_kfabric_sha256:          5bf59d5dce43c6e19274c5988c46cdc94b7bb8b938cee543bd8fa7c8bd188c06
-  slingshot_kfabric_sha512:          c631a65a9521e10a7fbb9a49ce872ca8222eba7ed804179182afeb69a3935f926ba46f364d9ab438507fb37e781492c34584bcaa9818509327cfdd429679bd19
-  slingshot_libcxi_sha256:           7f47b7982aa3e68c092e74d432aac98d841f9982fb8e777e0599d9ccfafb3e76
-  slingshot_libcxi_sha512:           73c06efb5a5d37a83c6d43292b4b2e7aec1cebe7c615e885b3815fad060411146b285f68cf0739c8fb448d5e21dd546dce0cf195ec8278dc2ea0d0eca37e3f9f
+  slingshot_base_link_sha256:        bfaaae77095ffc9c3b96c944fe596a95a47de0f7a55c94fec32ce69a2b8508fd
+  slingshot_base_link_sha512:        805cabf888516a3a0caef1a36f9dc0451a38f7155ffdef18151ba91d11c83759ead539897cac2774313657decd783d7b30b422d3775fe14867862d87552778a2
+  slingshot_cassini_headers_sha256:  bea3a4743f1c4bcab14d7ae7ea333461e46369ab5de7fc0b1659c28bf98a3a27
+  slingshot_cassini_headers_sha512:  efd597445df52eaba0d273e51ac68eb53d03b82696af5cd87ecc353f6b48d92cb3ce5a970597568f76fb694ba092b326820d00d40c2c89e7f7b928f9f11b4049
+  slingshot_sl_driver_sha256:        e34091e8876ee5bb211d9716fb5f477f55c34fdb34fdefedc78a356e0187663d
+  slingshot_sl_driver_sha512:        37ee73a52d2cf17ef099059dc66b33c53808ae2a2bf2bf32dd4765dbd3d02f9016067149c3ff099156fd773f83a17c18e367e02c95e5f2d4550bfce8e9734118
+  slingshot_cxi_driver_sha256:       381b6f582a5b259025f50ea9fb33cad66b19cc2cf309862b9bed3256aea1f023
+  slingshot_cxi_driver_sha512:       e3bbc5776f65875710664833dd1df80011a9238d9deb5ba0ad40d537c7bb68aecd7be8165cc840e63c805341d437a9a3477009abd506ea32bf131d92d3917ba0
+  slingshot_kfabric_sha256:          d46affba227ea0a2fe1b125e052eef07346e20c0480451e25957e522e6407da2
+  slingshot_kfabric_sha512:          46514afebad71455a2bcdec3c5bb3adcc4e37987f745b2ddec923f03e4c8a7a99db20d7609ab2fb44eac985cd246d3b1ed7a1c9a509c93f9ec9c3bccf7e2e889
+  slingshot_libcxi_sha256:           f523805fa9ed531c80a788ceeb09b92d3f5741d45e8c39c4c9db4e7c44612969
+  slingshot_libcxi_sha512:           f0c9ed96bd95203540949fa80740c0d0fd86049538843ee246d021ae5518c310e491bf61663caa2f1f88ca4cfbcbab171c930554a1ef679c4e0567d166dad9b3
 
   # cxi_rh (slingshot-cxi-rh) static build dependencies
   # renovate: datasource=github-releases depName=hyperrealm/libconfig

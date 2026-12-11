@@ -1,7 +1,7 @@
-diff --git a/sbl_serdes_fn.c b/sbl_serdes_fn.c
+diff --git a/drivers/net/ethernet/hpe/sbl/sbl_serdes_fn.c b/drivers/net/ethernet/hpe/sbl/sbl_serdes_fn.c
 index 0d5c0ca..9d94c8a 100644
---- a/sbl_serdes_fn.c
-+++ b/sbl_serdes_fn.c
+--- a/drivers/net/ethernet/hpe/sbl/sbl_serdes_fn.c
++++ b/drivers/net/ethernet/hpe/sbl/sbl_serdes_fn.c
 @@ -449,10 +449,10 @@ static int sbl_parse_version_string(struct sbl_inst *sbl, char *fw_fname,
  		return -EINVAL;
  	}
