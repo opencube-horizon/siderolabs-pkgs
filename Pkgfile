@@ -324,9 +324,9 @@ vars:
   fuse2_sha512: 3d82fafd04f2924299bb09d2bb144935fa004a43fb9a6568e2e1cc5a60fded2efa1711029a0d7f12b3e6e4501f7217f2ee3545646d89da8dece083cb390f23e2
 
   # renovate: datasource=github-tags extractVersion=^v(?<version>.*)$ depName=opencube-horizon/slingshot-netcfg
-  slingshot_netcfg_version: 0.1.4
-  slingshot_netcfg_sha256: bcdd0031a9e2ccb120f0cf23feef04462a8d791aa00c82d26f9423c6a186cb09
-  slingshot_netcfg_sha512: 6e39056eb495b86227ddab6c0104edbabe57004e317dc2f5dbaf9d8855865f6ad21f57c803721a9fa6666d52c9ec5cae883ccfeac4f941d243423d2f2c8cc1c8
+  slingshot_netcfg_version: 0.1.5
+  slingshot_netcfg_sha256: a2bd60023b7de925ec5dad879a9a37a7584667a966502c78c33f95f7f986f166
+  slingshot_netcfg_sha512: be16101e68ce10e40f3d1854e6ec6c80d2196e1ceacee7fb395e65f5045b2bb62a5a7e14e424eb671c3e28eb05713fd3db7b2873e503293ddd077077bb16e8ec
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.3
