@@ -56,6 +56,11 @@ steps:
         patch -p1 < /pkg/patches/0004-slingshot_base_link-replace-strncpy.patch
         cd ..
 
+        # shadow reads returned a stale first word on SiPearl Rhea (see the patch)
+        cd cassini-headers
+        patch -p1 < /pkg/patches/0005-cassini-headers-shadow-read-wait.patch
+        cd ..
+
         # properly prepare sl
         cp sl-driver/common/configs/config.mak.cassini sl-driver/config.mak
     build:
